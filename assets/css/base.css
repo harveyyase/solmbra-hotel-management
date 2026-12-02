@@ -1,82 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
-
-:root{
-  /* --- NEW PURPLE THEME PALETTE --- */
-  --bg: #0D0E20;             /* Chinese Black */
-  --surface: #2D1C7F;        /* Persian Indigo */
-  --purple: #7646E8;         /* Majorelle Blue */
-  --purple-light: #8c63f0;   /* Lighter Majorelle */
-  --accent: #CBB3F6;         /* Vodka */
-  --text: #FFFFFF;           /* White for max readability */
-  --muted: #BDA9E5;          /* Max Blue Purple */
-  --border: rgba(189, 169, 229, 0.2); /* Transparent Max Blue Purple */
+/* =========================================
+   THEME VARIABLES
+   ========================================= */
+:root, html[data-theme="default"] {
+  --bg: #0D0E20;
+  --surface: #2D1C7F;
+  --purple: #7646E8;
+  --purple-light: #8c63f0;
+  --accent: #CBB3F6;
+  --text: #FFFFFF;
+  --muted: #BDA9E5;
+  --border: rgba(189, 169, 229, 0.2);
   --success: #8de0b8;
   --warning: #e9c18b;
   --danger: #ff9da9;
+  --card-bg: rgba(45, 28, 127, 0.35);
+  --table-header-bg: rgba(13, 14, 32, 0.6);
+  --hover-bg: rgba(118, 70, 232, 0.1);
+  --folder-tab-bg: rgba(13, 14, 32, 0.6);
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-
-/* Static Background with New Palette Glows */
-body{
-  min-height:100vh;
-  overflow-x:hidden;
-  background-color:var(--bg);
-  background-image:
-    radial-gradient(ellipse at 18% 24%, rgba(45, 28, 127, 0.6) 0%, transparent 45%), /* Persian Indigo */
-    radial-gradient(ellipse at 82% 36%, rgba(118, 70, 232, 0.3) 0%, transparent 45%), /* Majorelle Blue */
-    radial-gradient(ellipse at 55% 88%, rgba(13, 14, 32, 0.8) 0%, transparent 45%); /* Chinese Black */
-  background-attachment:fixed;
-  background-size:cover;
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  text-shadow:0 1px 2px #00000040;
-  user-select: none;
+html[data-theme="light"] {
+  --bg: #f7f6fb;
+  --surface: #ffffff;
+  --purple: #7255b8;
+  --purple-light: #5a4298;
+  --accent: #7255b8;
+  --text: #282431;
+  --muted: #716b7d;
+  --border: #e2deeb;
+  --success: #2E7D32;
+  --warning: #ED6C02;
+  --danger: #D32F2F;
+  --card-bg: #ffffff;
+  --table-header-bg: #f7f6fb;
+  --hover-bg: #efedf5;
+  --folder-tab-bg: #efedf5;
 }
 
-input, textarea { user-select: auto; }
-
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-
-/* Brand — appears on every page */
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{display:grid;place-items:center;border-radius:10px;background:transparent;overflow:hidden}
-.brand-icon img{width:100%;height:100%;object-fit:contain}
-.brand h1{font:700 18px 'Outfit',sans-serif;letter-spacing:1px}
-.brand p{color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
+html[data-theme="dark"] {
+  --bg: #2A2529;
+  --surface: #342e32;
+  --purple: #554d52;
+  --purple-light: #c9c4bb;
+  --accent: #F3F0E7;
+  --text: #F3F0E7;
+  --muted: #c9c4bb;
+  --border: #554d52;
+  --success: #8de0b8;
+  --warning: #e9c18b;
+  --danger: #ff9da9;
+  --card-bg: #342e32;
+  --table-header-bg: #2A2529;
+  --hover-bg: #40393e;
+  --folder-tab-bg: #40393e;
 }
 
-/* ================= LOADING SCREEN ================= */
-.loading-screen {
-  position: fixed;
-  inset: 0;
-  background-color: var(--bg); /* Uses your Chinese Black variable */
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.8s ease-in-out;
-  opacity: 1;
-}
-
-.loading-screen.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.loading-screen img {
-  width: 250px;
-  max-width: 80vw;
-  object-fit: contain;
+/* Ensure body uses the variables */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
