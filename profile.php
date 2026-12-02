@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/auth.php';
 $u = require_login();
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +16,14 @@ $u = require_login();
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/profile.css">
 <link rel="stylesheet" href="assets/css/animations.css">
+
+<!-- ANTI-FLASH SCRIPT: Applies theme instantly before page renders -->
+<script>
+  (function() {
+    const savedTheme = localStorage.getItem('site-theme') || 'default';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
 </head>
 <body>
 
@@ -27,7 +35,38 @@ $u = require_login();
    </span>
    <span><h1>SOLMBRA</h1><p>HOTEL MANAGEMENT</p></span>
  </a>
- <a class="back-link" href="dash.php">← <span>Back to dashboard</span></a>
+ 
+ <!-- HEADER ACTIONS (Theme Toggle + Back Button) -->
+ <div style="display:flex; align-items:center; gap:12px; position:relative;">
+   
+   <!-- Theme Toggle Button -->
+   <button id="themeTrigger" type="button" aria-label="Change theme" aria-expanded="false" aria-controls="themePanel" style="background:var(--surface); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: all .2s;">
+     <i class="fas fa-palette"></i>
+   </button>
+
+   <!-- Back to Dashboard Button -->
+   <a class="back-link" href="dash.php">← <span>Back to dashboard</span></a>
+
+   <!-- Theme Dropdown Panel -->
+   <div id="themePanel" aria-hidden="true" hidden style="position:absolute; top:45px; right:0; z-index:100; width:200px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+     <div style="font-size:12px; font-weight:600; margin-bottom:10px; color:var(--muted);">Theme</div>
+     <div style="display:flex; flex-direction:column; gap:6px;">
+       
+       <button class="theme-option" data-theme-choice="default" style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid transparent; border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-align:left; font-size:12px; font-weight:500;">
+         <span style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg, #211a2b 50%, #b69aff 50%);"></span> Default
+       </button>
+       
+       <button class="theme-option" data-theme-choice="light" style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid transparent; border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-align:left; font-size:12px; font-weight:500;">
+         <span style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg, #f7f6fb 50%, #7255b8 50%);"></span> Light
+       </button>
+       
+       <button class="theme-option" data-theme-choice="dark" style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid transparent; border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-align:left; font-size:12px; font-weight:500;">
+         <span style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg, #2A2529 50%, #F3F0E7 50%);"></span> Dark
+       </button>
+       
+     </div>
+   </div>
+ </div>
 </header>
 
 <section class="page-intro">
@@ -95,5 +134,8 @@ $u = require_login();
 <script src="assets/js/util.js"></script>
 <script src="assets/js/profile.js"></script>
 <script src="assets/js/interactions.js" defer></script>
+
+<!-- THEME SWITCHER SCRIPT -->
+<script src="assets/js/theme.js"></script>
 </body>
 </html>
