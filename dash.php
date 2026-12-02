@@ -9,7 +9,7 @@ $u = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,14 @@ $u = [
 <link rel="stylesheet" href="assets/css/base.css?v=100">
 <link rel="stylesheet" href="assets/css/dashboard.css?v=100">
 <link rel="stylesheet" href="assets/css/animations.css">
+
+<!-- ANTI-FLASH SCRIPT: Applies theme instantly before page renders -->
+<script>
+  (function() {
+    const savedTheme = localStorage.getItem('site-theme') || 'default';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
 </head>
 <body>
   
@@ -31,8 +39,6 @@ $u = [
 <div class="app">
   <header>
   <!-- rest of your dashboard... -->
-
-
 
     <div class="brand">
       <div class="brand-icon"><img src="assets/img/logo.png" alt="SOLMBRA" /></div>
@@ -125,7 +131,8 @@ $u = [
 <script src="assets/js/dashboard.js?v=100"></script>
 <script src="assets/js/interactions.js" defer></script>
 <script src="assets/js/loader.js" defer></script>
-</body>
 
-</html>
+<!-- THEME SWITCHER SCRIPT -->
+<script src="assets/js/theme.js"></script>
+</body>
 </html>
