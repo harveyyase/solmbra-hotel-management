@@ -103,34 +103,6 @@ Visit [http://localhost/solmbra](http://localhost/solmbra) in your browser. The 
 
 ---
 
-## 📷 Screenshots
-
-<<<<<<< HEAD
-### Dashboard
-<img src="assets/img/Dashboard.png" alt="Dashboard Tab" width="100%"/>
-
-### Reservations
-<img src="assets/img/Reservations.png" alt="Reservations Tab" width="100%"/>
-
-### Rooms
-<img src="assets/img/Rooms.png" alt="Rooms Tab" width="100%"/>
-
-### Guests
-<img src="assets/img/Guests.png" alt="Guests Tab" width="100%"/>
-
-### Staff
-<img src="assets/img/Staff.png" alt="Staff Tab" width="100%"/>
-
-### Payments
-<img src="assets/img/Payments.png" alt="Payments Tab" width="100%"/>
-
-### Reports
-<img src="assets/img/Reports.png" alt="Reports Tab" width="100%"/>
-
-### Account
-<img src="assets/img/Account.png" alt="Account Tab" width="100%"/>
-
----
 
 ## 👥 Group Members
 
@@ -138,7 +110,10 @@ Visit [http://localhost/solmbra](http://localhost/solmbra) in your browser. The 
 - Ruiz, Iesha Katriel
 - Kintanar, Francis Matteo C.
 - Yase, Harvey Gabriele S.
-=======
+
+
+## 📷 Screenshots
+
 1.Dashboard
 <img width="1920" height="1080" alt="Dashboard" src="assets/img/Dashboard.png" alt="Dashboard Tab"/>
 2.Reservation
@@ -155,4 +130,4 @@ Visit [http://localhost/solmbra](http://localhost/solmbra) in your browser. The 
 <img width="1920" height="1080" alt="Reports" src="assets/img/Reports.png" alt="Reports Tab"/>
 8.Account
 <img width="1920" height="1080" alt="Account" src="assets/img/Account.png" alt="Account Tab"/>
->>>>>>> 45f50229fe34bcd99e374cc6ec881002a4d7fbca
+
