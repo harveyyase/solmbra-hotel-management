@@ -1,0 +1,93 @@
+/* =========================================
+   THEME SWITCHER UI
+   ========================================= */
+   .header-actions { display: flex; align-items: center; gap: 12px; }
+   .theme-wrap { position: relative; }
+   
+   .theme-trigger {
+     background: var(--surface);
+     border: 1px solid var(--border);
+     color: var(--text);
+     width: 36px;
+     height: 36px;
+     border-radius: 8px;
+     cursor: pointer;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     transition: all .2s;
+   }
+   .theme-trigger:hover { background: var(--purple); border-color: var(--purple-light); color: var(--on-purple); }
+   
+   .theme-panel {
+     position: absolute;
+     top: 45px;
+     right: 0;
+     z-index: 100;
+     width: 200px;
+     padding: 12px;
+     background: var(--surface);
+     border: 1px solid var(--border);
+     border-radius: 12px;
+     box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+     opacity: 0;
+     transform: translateY(-4px);
+     transition: opacity .2s, transform .2s;
+   }
+   .theme-panel[hidden] { display: none; }
+   .theme-panel.is-open { opacity: 1; transform: none; }
+   
+   .theme-panel-title { font-size: 12px; font-weight: 600; margin-bottom: 10px; color: var(--muted); }
+   .theme-options { display: flex; flex-direction: column; gap: 6px; }
+   
+   .theme-option {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     padding: 8px;
+     border: 1px solid transparent;
+     border-radius: 6px;
+     background: transparent;
+     color: var(--text);
+     cursor: pointer;
+     text-align: left;
+     font-size: 12px;
+     font-weight: 500;
+   }
+   .theme-option:hover,
+   .theme-option[aria-pressed="true"] { border-color: var(--border); background: var(--bg); }
+   
+   .theme-swatch { width: 20px; height: 20px; border-radius: 4px; flex: 0 0 20px; }
+   .theme-swatch.sw-default { background: linear-gradient(135deg, #2D1C7F 50%, #CBB3F6 50%); }
+   .theme-swatch.sw-light   { background: linear-gradient(135deg, #F3F0E7 50%, #2A2529 50%); }
+   .theme-swatch.sw-dark    { background: linear-gradient(135deg, #1E1E1E 50%, #fafafa 50%); }
+   
+   /* =========================================
+      TEXT COLOR ON "PURPLE" BACKGROUNDS
+      (Light theme: purple is charcoal, so text must be light.
+       Dark theme: purple is light grey, so text must be dark.)
+      ========================================= */
+   :root,
+   html[data-theme="default"] { --on-purple: #FFFFFF; }
+   html[data-theme="light"]   { --on-purple: #FFFFFF; }
+   html[data-theme="dark"]    { --on-purple: #1E1E1E; }
+   
+   html[data-theme] .primary-btn,
+   html[data-theme] .edit-btn,
+   html[data-theme] .save-btn,
+   html[data-theme] .btn-submit:not(.danger),
+   html[data-theme] .login-card button,
+   html[data-theme] .secondary-btn:hover,
+   html[data-theme] .icon-btn:hover,
+   html[data-theme] .pill-btn:hover,
+   html[data-theme] .back-link:hover,
+   html[data-theme] .cancel-btn:hover,
+   html[data-theme] .btn-page:not(:disabled):hover,
+   html[data-theme] .timer-preset:hover,
+   html[data-theme] .timer-preset.active,
+   html[data-theme] .folder-tab:hover:not(.active),
+   html[data-theme] .cal-day.selected,
+   html[data-theme] .mini-btn:hover:not(.success):not(.danger):not(.warn):not(.timer-btn),
+   html[data-theme] .mini-btn.timer-btn.running {
+     color: var(--on-purple);
+   }

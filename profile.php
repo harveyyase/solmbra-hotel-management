@@ -6,16 +6,20 @@ require_once __DIR__ . '/includes/auth.php';
 $u = require_login();
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d0a12">
+<meta name="theme-color" content="#0D0E20">
 <title>SOLMBRA | Account Profile</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/profile.css">
+<link rel="stylesheet" href="assets/css/base.css?v=102">
+<link rel="stylesheet" href="assets/css/profile.css?v=102">
 <link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/theme.css?v=102">
+
+<!-- Theme script in head so the saved theme applies before the page paints -->
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 
@@ -27,7 +31,25 @@ $u = require_login();
    </span>
    <span><h1>SOLMBRA</h1><p>HOTEL MANAGEMENT</p></span>
  </a>
- <a class="back-link" href="dash.php">← <span>Back to dashboard</span></a>
+
+ <!-- Theme toggle + back button -->
+ <div class="header-actions">
+   <div class="theme-wrap">
+     <button id="themeTrigger" class="theme-trigger" type="button" aria-label="Change theme" aria-expanded="false" aria-controls="themePanel">
+       <i class="fas fa-palette"></i>
+     </button>
+     <div id="themePanel" class="theme-panel" hidden>
+       <div class="theme-panel-title">Theme</div>
+       <div class="theme-options">
+         <button type="button" class="theme-option" data-theme-choice="default"><span class="theme-swatch sw-default"></span> Default</button>
+         <button type="button" class="theme-option" data-theme-choice="light"><span class="theme-swatch sw-light"></span> Light</button>
+         <button type="button" class="theme-option" data-theme-choice="dark"><span class="theme-swatch sw-dark"></span> Dark</button>
+       </div>
+     </div>
+   </div>
+
+   <a class="back-link" href="dash.php">← <span>Back to dashboard</span></a>
+ </div>
 </header>
 
 <section class="page-intro">
@@ -43,7 +65,7 @@ $u = require_login();
   <div class="profile-email" id="summaryEmail">admin@solmbra.com</div>
   <span class="profile-role">♙ <span id="summaryRole">Administrator</span></span>
   <span class="profile-status"><span class="status-dot"></span><span id="summaryStatus">Active</span></span>
-  
+
   <button type="button" class="logout-btn" id="logoutBtn">
     <i class="fas fa-sign-out-alt"></i> Logout
   </button>
@@ -91,7 +113,7 @@ $u = require_login();
 <!-- Toast notifications container -->
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-<!-- Load shared utilities then profile logic -->
+<!-- Shared utilities, then profile logic -->
 <script src="assets/js/util.js"></script>
 <script src="assets/js/profile.js"></script>
 <script src="assets/js/interactions.js" defer></script>
