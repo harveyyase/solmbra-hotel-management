@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/auth.php';
 
-// TEMPORARY DEVELOPMENT ACCESS
+// TEMPORARY DEVELOPMENT ACCESS (replace with: $u = require_login(); before deploying)
 $u = [
     'display_name' => 'Developer'
 ];
@@ -16,20 +16,15 @@ $u = [
 <meta name="theme-color" content="#0D0E20">
 <title>SOLMBRA | Hotel Management</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<link rel="stylesheet" href="assets/css/base.css?v=100">
-<link rel="stylesheet" href="assets/css/dashboard.css?v=100">
+<link rel="stylesheet" href="assets/css/base.css?v=103">
+<link rel="stylesheet" href="assets/css/dashboard.css?v=102">
 <link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/theme.css?v=102">
 
-<!-- ANTI-FLASH SCRIPT: Applies theme instantly before page renders -->
-<script>
-  (function() {
-    const savedTheme = localStorage.getItem('site-theme') || 'default';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  })();
-</script>
+<!-- Applies the theme saved from the profile page before the page paints -->
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
-  
 
 <!-- ============ LOADING SCREEN ============ -->
 <div class="loading-screen" id="loadingScreen">
@@ -38,14 +33,13 @@ $u = [
 
 <div class="app">
   <header>
-  <!-- rest of your dashboard... -->
-
     <div class="brand">
       <div class="brand-icon"><img src="assets/img/logo.png" alt="SOLMBRA" /></div>
       <div><h1>SOLMBRA</h1><p>HOTEL MANAGEMENT</p></div>
     </div>
     <div class="header-right">
       <span class="date" id="today"></span>
+
       <div class="inbox-wrap" id="inboxWrap">
         <button class="icon-btn" id="inboxBtn" title="Notifications">
           <i class="fas fa-bell"></i>
@@ -131,8 +125,5 @@ $u = [
 <script src="assets/js/dashboard.js?v=100"></script>
 <script src="assets/js/interactions.js" defer></script>
 <script src="assets/js/loader.js" defer></script>
-
-<!-- THEME SWITCHER SCRIPT -->
-<script src="assets/js/theme.js"></script>
 </body>
 </html>

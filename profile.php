@@ -10,20 +10,16 @@ $u = require_login();
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d0a12">
+<meta name="theme-color" content="#0D0E20">
 <title>SOLMBRA | Account Profile</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/profile.css">
+<link rel="stylesheet" href="assets/css/base.css?v=102">
+<link rel="stylesheet" href="assets/css/profile.css?v=102">
 <link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/theme.css?v=102">
 
-<!-- ANTI-FLASH SCRIPT: Applies theme instantly before page renders -->
-<script>
-  (function() {
-    const savedTheme = localStorage.getItem('site-theme') || 'default';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  })();
-</script>
+<!-- Theme script in head so the saved theme applies before the page paints -->
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 
@@ -35,37 +31,24 @@ $u = require_login();
    </span>
    <span><h1>SOLMBRA</h1><p>HOTEL MANAGEMENT</p></span>
  </a>
- 
- <!-- HEADER ACTIONS (Theme Toggle + Back Button) -->
- <div style="display:flex; align-items:center; gap:12px; position:relative;">
-   
-   <!-- Theme Toggle Button -->
-   <button id="themeTrigger" type="button" aria-label="Change theme" aria-expanded="false" aria-controls="themePanel" style="background:var(--surface); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: all .2s;">
-     <i class="fas fa-palette"></i>
-   </button>
 
-   <!-- Back to Dashboard Button -->
-   <a class="back-link" href="dash.php">← <span>Back to dashboard</span></a>
-
-   <!-- Theme Dropdown Panel -->
-   <div id="themePanel" aria-hidden="true" hidden style="position:absolute; top:45px; right:0; z-index:100; width:200px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
-     <div style="font-size:12px; font-weight:600; margin-bottom:10px; color:var(--muted);">Theme</div>
-     <div style="display:flex; flex-direction:column; gap:6px;">
-       
-       <button class="theme-option" data-theme-choice="default" style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid transparent; border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-align:left; font-size:12px; font-weight:500;">
-         <span style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg, #211a2b 50%, #b69aff 50%);"></span> Default
-       </button>
-       
-       <button class="theme-option" data-theme-choice="light" style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid transparent; border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-align:left; font-size:12px; font-weight:500;">
-         <span style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg, #f7f6fb 50%, #7255b8 50%);"></span> Light
-       </button>
-       
-       <button class="theme-option" data-theme-choice="dark" style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid transparent; border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-align:left; font-size:12px; font-weight:500;">
-         <span style="width:20px;height:20px;border-radius:4px;background:linear-gradient(135deg, #2A2529 50%, #F3F0E7 50%);"></span> Dark
-       </button>
-       
+ <!-- Theme toggle + back button -->
+ <div class="header-actions">
+   <div class="theme-wrap">
+     <button id="themeTrigger" class="theme-trigger" type="button" aria-label="Change theme" aria-expanded="false" aria-controls="themePanel">
+       <i class="fas fa-palette"></i>
+     </button>
+     <div id="themePanel" class="theme-panel" hidden>
+       <div class="theme-panel-title">Theme</div>
+       <div class="theme-options">
+         <button type="button" class="theme-option" data-theme-choice="default"><span class="theme-swatch sw-default"></span> Default</button>
+         <button type="button" class="theme-option" data-theme-choice="light"><span class="theme-swatch sw-light"></span> Light</button>
+         <button type="button" class="theme-option" data-theme-choice="dark"><span class="theme-swatch sw-dark"></span> Dark</button>
+       </div>
      </div>
    </div>
+
+   <a class="back-link" href="dash.php">← <span>Back to dashboard</span></a>
  </div>
 </header>
 
@@ -82,7 +65,7 @@ $u = require_login();
   <div class="profile-email" id="summaryEmail">admin@solmbra.com</div>
   <span class="profile-role">♙ <span id="summaryRole">Administrator</span></span>
   <span class="profile-status"><span class="status-dot"></span><span id="summaryStatus">Active</span></span>
-  
+
   <button type="button" class="logout-btn" id="logoutBtn">
     <i class="fas fa-sign-out-alt"></i> Logout
   </button>
@@ -130,12 +113,9 @@ $u = require_login();
 <!-- Toast notifications container -->
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-<!-- Load shared utilities then profile logic -->
+<!-- Shared utilities, then profile logic -->
 <script src="assets/js/util.js"></script>
 <script src="assets/js/profile.js"></script>
 <script src="assets/js/interactions.js" defer></script>
-
-<!-- THEME SWITCHER SCRIPT -->
-<script src="assets/js/theme.js"></script>
 </body>
 </html>
