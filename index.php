@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 <div class="auth-container">
-  <div class="demo-badge"><i class="fas fa-shield-alt"></i> Secure Login</div>
+ 
   <div class="brand">
     <div class="brand-icon">
       <img src="assets/img/logo.png" alt="SOLMBRA" />
