@@ -40,9 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body style="display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;">
 
 <!-- ============ LOADING SCREEN ============ -->
-<div class="loading-screen" id="loadingScreen">
-  <img src="https://raw.githubusercontent.com/CHROMAPSTR/GRAPHIC-DESIGNS/refs/heads/main/Untitled%20design%20(2).gif" alt="Loading..." />
-</div>
+
 
 <div class="auth-container">
   <div class="demo-badge"><i class="fas fa-shield-alt"></i> Secure Login</div>
