@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/csrf.php';
 
 $u = require_login();
 ?>
@@ -11,15 +12,16 @@ $u = require_login();
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0D0E20">
+<meta name="csrf-token" content="<?= htmlspecialchars(csrf_token()) ?>">
 <title>SOLMBRA | Account Profile</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<link rel="stylesheet" href="assets/css/base.css?v=102">
-<link rel="stylesheet" href="assets/css/profile.css?v=102">
+<link rel="stylesheet" href="assets/css/base.css?v=103">
+<link rel="stylesheet" href="assets/css/profile.css?v=103">
 <link rel="stylesheet" href="assets/css/animations.css">
-<link rel="stylesheet" href="assets/css/theme.css?v=102">
+<link rel="stylesheet" href="assets/css/theme.css?v=103">
 
 <!-- Theme script in head so the saved theme applies before the page paints -->
-<script src="assets/js/theme.js"></script>
+<script src="assets/js/theme.js?v=103"></script>
 </head>
 <body>
 
@@ -114,8 +116,8 @@ $u = require_login();
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
 <!-- Shared utilities, then profile logic -->
-<script src="assets/js/util.js"></script>
-<script src="assets/js/profile.js"></script>
-<script src="assets/js/interactions.js" defer></script>
+<script src="assets/js/util.js?v=104"></script>
+<script src="assets/js/profile.js?v=103"></script>
+<script src="assets/js/interactions.js?v=103" defer></script>
 </body>
 </html>

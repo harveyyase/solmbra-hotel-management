@@ -1,5 +1,6 @@
 const API = 'api/index.php';
-let CSRF = '';
+// Token comes from <meta name="csrf-token"> (set by PHP). Falls back to '' if the page has none.
+let CSRF = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
 
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function money(n){return '₱' + Number(n||0).toLocaleString('en-US');}
@@ -26,6 +27,8 @@ async function api(action, payload = null, method = 'GET') {
   const url = API + '?action=' + encodeURIComponent(action);
   const opts = { credentials: 'same-origin', headers: {} };
   if (payload || method === 'POST') {
+    // Re-read the meta tag in case CSRF was empty at load time
+    if (!CSRF) CSRF = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
     opts.method = 'POST';
     opts.headers['Content-Type'] = 'application/json';
     opts.headers['X-CSRF'] = CSRF;

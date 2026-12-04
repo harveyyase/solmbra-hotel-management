@@ -32,18 +32,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0D0E20">
 <title>SOLMBRA | Login</title>
+<link rel="icon" href="assets/img/logo.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<link rel="stylesheet" href="assets/css/base.css?v=100">
+<link rel="stylesheet" href="assets/css/base.css?v=103">
 <link rel="stylesheet" href="assets/css/login.css?v=100">
 <link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/theme.css?v=103">
+
+<!-- Applies the theme saved from the profile page -->
+<script src="assets/js/theme.js?v=103"></script>
 </head>
 <body style="display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;">
 
-<!-- ============ LOADING SCREEN ============ -->
-
-
 <div class="auth-container">
- 
+
   <div class="brand">
     <div class="brand-icon">
       <img src="assets/img/logo.png" alt="SOLMBRA" />
@@ -93,20 +95,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </div>
 
 <script src="assets/js/login.js?v=100"></script>
-<script src="assets/js/interactions.js" defer></script>
-
-<!-- ============ LOADING SCREEN TIMER ============ -->
-<script>
-  // Wait 4.5 seconds, then trigger the fade out transition
-  setTimeout(() => {
-    const loader = document.getElementById('loadingScreen');
-    if (loader) {
-      loader.classList.add('hidden');
-      // Remove from DOM after the 0.8s fade-out transition finishes
-      setTimeout(() => loader.remove(), 800);
-    }
-  }, 4500);
-</script>
-
+<script src="assets/js/interactions.js?v=103" defer></script>
 </body>
 </html>
