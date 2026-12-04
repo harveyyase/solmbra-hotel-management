@@ -106,8 +106,8 @@ Visit [http://localhost/solmbra](http://localhost/solmbra) in your browser. The 
 
 ## 👥 Group Members
 
-- Martinez, Minh
-- Ruiz, Iesha Katriel
+- Martinez, Minh A.
+- Ruiz, Iesha Katriel P.
 - Kintanar, Francis Matteo C.
 - Yase, Harvey Gabriele S.
 
